@@ -1,4 +1,4 @@
-const SYNC_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbywPITfSjedOrEEIPIgeyAxL33JZ-QWRTw_rdgZx4WGz7P7TM4Ksi3ZLyEokTpOs9qg/exec";
+const SYNC_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKlI-Hj9h9QWVjPeGn0XeO3O8GeqfWyO0lEdOeoUHNEaMytJVtLoHqy2-E4BY5H8jv/exec";
 
 function obterDataHojeBR() {
     return new Date().toLocaleDateString('pt-BR');

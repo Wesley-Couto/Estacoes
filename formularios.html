@@ -80,6 +80,7 @@
         document.getElementById('badge-estacao').innerText = `${estacaoAtual} • ${turnoAtual}`;
 
         let concluidos = lerChecklistLocal(estacaoAtual, turnoAtual);
+        let itemPendenteConfirmacao = null;
 
         function atualizarIndicadorSync(estado) {
             const el = document.getElementById('sync-status');
@@ -87,6 +88,44 @@
             if (estado === 'sincronizando') el.innerText = '↻ Sincronizando...';
             else if (estado === 'online') el.innerText = '● Online';
             else el.innerText = '○ Offline (Local)';
+        }
+
+        function solicitarConfirmacao(id) {
+            itemPendenteConfirmacao = id;
+            renderizarLista();
+        }
+
+        function cancelarConfirmacao(event) {
+            if (event) event.stopPropagation();
+            itemPendenteConfirmacao = null;
+            renderizarLista();
+        }
+
+        function renderizarControleCheck(id, isDone) {
+            if (itemPendenteConfirmacao === id) {
+                const textoPergunta = isDone ? 'Retirar marcação?' : 'Confirmar marcação?';
+                const classeModo = isDone ? 'mode-unmark' : 'mode-mark';
+                const classeConfirmar = isDone ? 'yes-unmark' : 'yes-mark';
+
+                return `
+                    <div class="confirm-box ${classeModo}" role="group" aria-label="${textoPergunta}">
+                        <span class="confirm-label">${textoPergunta}</span>
+                        <button type="button" class="confirm-btn ${classeConfirmar}" onclick="confirmarAlteracaoCheck('${id}', event)">
+                            Sim
+                        </button>
+                        <button type="button" class="confirm-btn cancel" onclick="cancelarConfirmacao(event)">
+                            Não
+                        </button>
+                    </div>
+                `;
+            }
+
+            const tituloBotao = isDone ? 'Retirar marcação' : 'Marcar como concluído';
+            return `
+                <button type="button" class="check-btn" onclick="solicitarConfirmacao('${id}')" title="${tituloBotao}" aria-label="${tituloBotao}">
+                    ✓
+                </button>
+            `;
         }
 
         function renderizarLista() {
@@ -107,15 +146,13 @@
                         <span class="task-title">${item.titulo}</span>
                         <a href="${item.url}" target="_blank" class="task-link" onclick="aoClicarNoLink('${item.id}')">Abrir formulário ↗</a>
                     </div>
-                    ${item.contabilizar ? `
-                    <button class="check-btn" onclick="alternarCheck('${item.id}')" title="Marcar como concluído">
-                        ✓
-                    </button>
-                    ` : `
-                    <span style="font-size: 0.72rem; font-weight: 700; color: #64748b; background: #f1f5f9; padding: 5px 10px; border-radius: 999px; flex-shrink: 0;">
-                        Opcional
-                    </span>
-                    `}
+                    <div class="check-action-area">
+                        ${item.contabilizar ? renderizarControleCheck(item.id, isDone) : `
+                        <span style="font-size: 0.72rem; font-weight: 700; color: #64748b; background: #f1f5f9; padding: 5px 10px; border-radius: 999px; flex-shrink: 0;">
+                            Opcional
+                        </span>
+                        `}
+                    </div>
                 `;
 
                 container.appendChild(card);
@@ -124,7 +161,10 @@
             atualizarProgresso();
         }
 
-        async function alternarCheck(id) {
+        async function confirmarAlteracaoCheck(id, event) {
+            if (event) event.stopPropagation();
+            itemPendenteConfirmacao = null;
+
             const estavaMarcado = concluidos.includes(id);
             if (estavaMarcado) {
                 concluidos = concluidos.filter(item => item !== id);
@@ -143,6 +183,7 @@
             if (!item || !item.contabilizar) return;
 
             if (!concluidos.includes(id)) {
+                itemPendenteConfirmacao = null;
                 concluidos.push(id);
                 renderizarLista();
                 await enviarChecklistOnline(estacaoAtual, turnoAtual, concluidos, atualizarIndicadorSync, {
@@ -160,6 +201,7 @@
         }
 
         async function sincronizarLista() {
+            if (itemPendenteConfirmacao !== null) return;
             const mapa = await buscarChecklistsOnline(atualizarIndicadorSync);
             if (mapa !== null) {
                 const chave = `${estacaoAtual}_${turnoAtual}`;
