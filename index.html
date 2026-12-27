@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="estilo.css">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#2563eb">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Rotina Estação">
@@ -109,7 +110,8 @@
                 <span class="nav-badge" id="contador-internas">0/0 →</span>
             </a>
 
-            <a href="relatorios.html" class="nav-card-btn amber">
+            <a href="https://accounts.google.com/AccountChooser?continue=https://script.google.com/macros/s/AKfycbyQbG8-A_yRerF_W2Zu6EEDAKWDUKIVNnGcIoe_nDN8PoUn1THLx6OqrqcR8UT61cc/exec"
+                target="_blank" rel="noopener noreferrer" class="nav-card-btn amber">
                 <div class="btn-left">
                     <div class="btn-icon-box">
                         <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
@@ -120,11 +122,28 @@
                     </div>
                     <div class="btn-text-group">
                         <span>Passagem de Turno</span>
-                        <span class="btn-subtitle">Registrar ocorrências e consultar histórico</span>
+                        <span class="btn-subtitle">Novo modelo • Registrar e consultar ocorrências</span>
                     </div>
                 </div>
-                <span class="nav-badge">Abrir →</span>
+                <span class="nav-badge">Abrir ↗</span>
             </a>
+
+            <div class="nav-card-btn disabled-card" id="btn-perdidos-achados" aria-disabled="true" tabindex="-1">
+                <div class="btn-left">
+                    <div class="btn-icon-box">
+                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                        </svg>
+                    </div>
+                    <div class="btn-text-group">
+                        <span>Perdidos e Achados</span>
+                        <span class="btn-subtitle">Link em preparação para lançamento</span>
+                    </div>
+                </div>
+                <span class="nav-badge">Em breve</span>
+            </div>
 
             <a href="https://script.google.com/a/macros/metrobh.com.br/s/AKfycbwwzaJX7YoLOUGKlfsGkrnFCniavNJfBGRcNJ0tIqibPxWY8WV4Sh1TyPn8OheO0sZ7Dw/exec"
                 target="_blank" rel="noopener noreferrer" class="nav-card-btn secondary">
