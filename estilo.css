@@ -283,6 +283,27 @@ header .progress-bar-container {
     border-left-color: #16a34a;
 }
 
+.nav-card-btn.disabled-card,
+.nav-card-btn.disabled-card:hover {
+    opacity: 0.65;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none;
+    box-shadow: var(--shadow-sm);
+    border-left-color: #94a3b8;
+    background: #f8fafc;
+}
+
+.nav-card-btn.disabled-card .btn-icon-box {
+    background: #e2e8f0;
+    color: #64748b;
+}
+
+.nav-card-btn.disabled-card .nav-badge {
+    background: #e2e8f0;
+    color: #475569;
+}
+
 .btn-left {
     display: flex;
     align-items: center;
@@ -1006,9 +1027,6 @@ header .progress-bar-container {
     box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
     transform: translateY(-1px);
 }
-
-
-
 
 @media (max-width: 520px) {
     .shift-selector-card {
