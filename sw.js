@@ -1,10 +1,11 @@
-const CACHE_NAME = 'checklist-estacao-v13';
+const CACHE_NAME = 'checklist-estacao-v14';
 const ARQUIVOS_LOCAIS = [
     './',
     './index.html',
     './formularios.html',
     './tarefas.html',
     './Cursos.html',
+    './dados.js',
     './estilo.css',
     './sync.js',
     './manifest.json'

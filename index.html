@@ -110,7 +110,7 @@
                 <span class="nav-badge" id="contador-internas">0/0 →</span>
             </a>
 
-            <a href="https://accounts.google.com/AccountChooser?continue=https://script.google.com/macros/s/AKfycbwavUjMonoJGofFLydnF8kvC2BF91j9ntyy0Vnx7eIC9LBqFYDCrmSr5Dp_UYy18Sl0/exec"
+            <a href="https://accounts.google.com/AccountChooser?continue=https://script.google.com/macros/s/AKfycbxkfSedyh6yT7JSkQWbg1LOD34Hns4pEfBG58iXlY7u9DOE8sPWG_AIC2HHFTEGcsSG/exec"
                 target="_blank" rel="noopener noreferrer" class="nav-card-btn amber">
                 <div class="btn-left">
                     <div class="btn-icon-box">
@@ -206,12 +206,9 @@
         </div>
     </div>
 
+    <script src="dados.js"></script>
     <script src="sync.js"></script>
     <script>
-        const idsExternos = ["form_1", "form_2", "form_4", "form_5"];
-        const idsInternos = ["check_1", "check_2", "check_3", "check_4", "check_5", "check_6"];
-        const idsDiarios = [...idsExternos, ...idsInternos];
-
         const hoje = obterDataHojeBR();
         document.getElementById('current-date').innerText = `Data: ${hoje}`;
         verificarViradaDeDia();
@@ -270,20 +267,20 @@
             const turno = document.getElementById('select-turno').value;
             const concluidos = lerChecklistLocal(estacao, turno);
 
-            const feitosGeral = idsDiarios.filter(id => concluidos.includes(id)).length;
-            const porcentagem = (feitosGeral / idsDiarios.length) * 100;
+            const feitosGeral = IDS_DIARIOS.filter(id => concluidos.includes(id)).length;
+            const porcentagem = IDS_DIARIOS.length ? (feitosGeral / IDS_DIARIOS.length) * 100 : 0;
             document.getElementById('progress-bar').style.width = `${porcentagem}%`;
-            document.getElementById('progresso-texto').innerText = `${feitosGeral} de ${idsDiarios.length} concluídos`;
+            document.getElementById('progresso-texto').innerText = `${feitosGeral} de ${IDS_DIARIOS.length} concluídos`;
 
-            document.getElementById('celebration-banner').classList.toggle('visible', feitosGeral === idsDiarios.length);
+            document.getElementById('celebration-banner').classList.toggle('visible', feitosGeral === IDS_DIARIOS.length);
 
-            const externosFeitos = idsExternos.filter(id => concluidos.includes(id)).length;
-            document.getElementById('contador-externos').innerText = `${externosFeitos}/${idsExternos.length} →`;
-            document.getElementById('btn-formularios').classList.toggle('all-done', externosFeitos === idsExternos.length);
+            const externosFeitos = IDS_EXTERNOS.filter(id => concluidos.includes(id)).length;
+            document.getElementById('contador-externos').innerText = `${externosFeitos}/${IDS_EXTERNOS.length} →`;
+            document.getElementById('btn-formularios').classList.toggle('all-done', externosFeitos === IDS_EXTERNOS.length);
 
-            const internasFeitas = idsInternos.filter(id => concluidos.includes(id)).length;
-            document.getElementById('contador-internas').innerText = `${internasFeitas}/${idsInternos.length} →`;
-            document.getElementById('btn-internas').classList.toggle('all-done', internasFeitas === idsInternos.length);
+            const internasFeitas = IDS_INTERNOS.filter(id => concluidos.includes(id)).length;
+            document.getElementById('contador-internas').innerText = `${internasFeitas}/${IDS_INTERNOS.length} →`;
+            document.getElementById('btn-internas').classList.toggle('all-done', internasFeitas === IDS_INTERNOS.length);
         }
 
         async function sincronizarAgora() {

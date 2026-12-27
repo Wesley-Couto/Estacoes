@@ -1,7 +1,7 @@
 // ==========================================
 // CONFIGURAÇÃO CENTRAL DE FORMULÁRIOS E TAREFAS
 // ==========================================
-const formularios = [
+const FORMULARIOS_EXTERNOS = [
     {
         id: "form_1",
         titulo: "1. CHECK-LIST DIÁRIO",
@@ -31,8 +31,10 @@ const formularios = [
         titulo: "5. LEITURA DE ARQUIVOS COPASA",
         url: "https://docs.google.com/forms/d/e/1FAIpQLSfKsgOPBiNZwsiREOLCmVUlEI5LEH1idKyxVlxCDD83rC9aNw/viewform",
         contabilizar: false
-    },
-    // Itens internos (sem link externo -> vão automaticamente para tarefas.html)
+    }
+];
+
+const TAREFAS_INTERNAS = [
     {
         id: "check_1",
         titulo: "Preencher formulário de Entrega/Recebimento Estação"
@@ -59,32 +61,12 @@ const formularios = [
     }
 ];
 
-// ==========================================
-// GERENCIAMENTO DE DATA E ESTADO COMPARTILHADO
-// ==========================================
-function obterDataHojeBR() {
-    return new Date().toLocaleDateString('pt-BR');
-}
+const IDS_EXTERNOS = FORMULARIOS_EXTERNOS.filter(item => item.contabilizar).map(item => item.id);
+const IDS_INTERNOS = TAREFAS_INTERNAS.map(item => item.id);
+const IDS_DIARIOS = [...IDS_EXTERNOS, ...IDS_INTERNOS];
 
-function verificarViradaDeDia() {
-    const hoje = obterDataHojeBR();
-    const dataSalva = localStorage.getItem('checklist_data');
-    if (dataSalva !== hoje) {
-        Object.keys(localStorage).forEach(chave => {
-            if (chave.startsWith('checklist_concluidos')) {
-                localStorage.removeItem(chave);
-            }
-        });
-        localStorage.setItem('checklist_data', hoje);
-    }
-}
-
-function obterConcluidos() {
-    verificarViradaDeDia();
-    return JSON.parse(localStorage.getItem('checklist_concluidos')) || [];
-}
-
-function salvarConcluidos(lista) {
-    verificarViradaDeDia();
-    localStorage.setItem('checklist_concluidos', JSON.stringify(lista));
-}
+// Mantido por compatibilidade com referências legadas
+const formularios = [
+    ...FORMULARIOS_EXTERNOS,
+    ...TAREFAS_INTERNAS
+];

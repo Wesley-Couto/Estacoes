@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="estilo.css">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#2563eb">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Rotina Estação">
@@ -36,35 +37,9 @@
         </nav>
     </div>
 
+    <script src="dados.js"></script>
     <script src="sync.js"></script>
     <script>
-        const tarefasInternas = [
-            {
-                id: "check_1",
-                titulo: "Preencher formulário de Entrega/Recebimento Estação"
-            },
-            {
-                id: "check_2",
-                titulo: "Conferir e preencher formulário de conferência claviculário"
-            },
-            {
-                id: "check_3",
-                titulo: "Conferir e preencher o formulário de entrega e recebimento dos escaninhos"
-            },
-            {
-                id: "check_4",
-                titulo: "Realizar DDS"
-            },
-            {
-                id: "check_5",
-                titulo: "(Líderes) Realizar checklist da bilheteria"
-            },
-            {
-                id: "check_6",
-                titulo: "(Líderes) Realizar lançamento de RAB’s e RVB"
-            }
-        ];
-
         const hoje = obterDataHojeBR();
         document.getElementById('current-date').innerText = `Data: ${hoje}`;
         verificarViradaDeDia();
@@ -127,7 +102,7 @@
             const container = document.getElementById('task-list');
             container.innerHTML = '';
 
-            tarefasInternas.forEach(item => {
+            TAREFAS_INTERNAS.forEach(item => {
                 const isDone = concluidos.includes(item.id);
                 const card = document.createElement('div');
                 card.className = `task-card internal-theme ${isDone ? 'completed' : ''}`;
@@ -165,8 +140,8 @@
         }
 
         function atualizarProgresso() {
-            const feitosInternos = tarefasInternas.filter(item => concluidos.includes(item.id)).length;
-            const porcentagem = (feitosInternos / tarefasInternas.length) * 100;
+            const feitosInternos = TAREFAS_INTERNAS.filter(item => concluidos.includes(item.id)).length;
+            const porcentagem = TAREFAS_INTERNAS.length ? (feitosInternos / TAREFAS_INTERNAS.length) * 100 : 0;
             document.getElementById('progress-bar').style.width = `${porcentagem}%`;
         }
 

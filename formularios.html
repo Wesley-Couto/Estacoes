@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="estilo.css">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#2563eb">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Rotina Estação">
@@ -35,41 +36,9 @@
         </nav>
     </div>
 
+    <script src="dados.js"></script>
     <script src="sync.js"></script>
     <script>
-        const formulariosExternos = [
-            {
-                id: "form_1",
-                titulo: "1. CHECK-LIST DIÁRIO",
-                url: "https://docs.google.com/forms/d/e/1FAIpQLSc4v6_KL56tjJqakxfiiy4c0zPyR8ElrLbuv0aFtrZYO-GXLA/viewform",
-                contabilizar: true
-            },
-            {
-                id: "form_2",
-                titulo: "2. CHECK-LIST DEA",
-                url: "https://docs.google.com/forms/d/1Uiq2Z85dtfQXVUfXPlFWl8kIqPLkMXTXzFLw_-5H6fU/viewform?edit_requested=true",
-                contabilizar: true
-            },
-            {
-                id: "form_4",
-                titulo: "3. CHECK LIST ATM",
-                url: "https://docs.google.com/forms/d/e/1FAIpQLSdYCd0Q0nhNq9eIgOBBBllZMWqLrbCgojTKJsIIeiToH_mxVQ/viewform",
-                contabilizar: true
-            },
-            {
-                id: "form_5",
-                titulo: "4. CHECK LIST BILHETERIA",
-                url: "https://docs.google.com/forms/d/e/1FAIpQLSczaFm92wFpjvR05Mt1rx2WoZFav8NR_H0EaTQT44QrOhqIxg/viewform",
-                contabilizar: true
-            },
-            {
-                id: "form_copasa",
-                titulo: "5. LEITURA DE ARQUIVOS COPASA",
-                url: "https://docs.google.com/forms/d/e/1FAIpQLSfKsgOPBiNZwsiREOLCmVUlEI5LEH1idKyxVlxCDD83rC9aNw/viewform",
-                contabilizar: false
-            }
-        ];
-
         const hoje = obterDataHojeBR();
         document.getElementById('current-date').innerText = `Data: ${hoje}`;
         verificarViradaDeDia();
@@ -132,7 +101,7 @@
             const container = document.getElementById('task-list');
             container.innerHTML = '';
 
-            formulariosExternos.forEach(item => {
+            FORMULARIOS_EXTERNOS.forEach(item => {
                 const isDone = concluidos.includes(item.id);
                 const card = document.createElement('div');
                 card.className = `task-card ${isDone ? 'completed' : ''}`;
@@ -144,7 +113,7 @@
                 card.innerHTML = `
                     <div class="task-info">
                         <span class="task-title">${item.titulo}</span>
-                        <a href="${item.url}" target="_blank" class="task-link" onclick="aoClicarNoLink('${item.id}')">Abrir formulário ↗</a>
+                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="task-link" onclick="aoClicarNoLink('${item.id}')">Abrir formulário ↗</a>
                     </div>
                     <div class="check-action-area">
                         ${item.contabilizar ? renderizarControleCheck(item.id, isDone) : `
@@ -179,7 +148,7 @@
         }
 
         async function aoClicarNoLink(id) {
-            const item = formulariosExternos.find(f => f.id === id);
+            const item = FORMULARIOS_EXTERNOS.find(f => f.id === id);
             if (!item || !item.contabilizar) return;
 
             if (!concluidos.includes(id)) {
@@ -194,9 +163,9 @@
         }
 
         function atualizarProgresso() {
-            const obrigatorios = formulariosExternos.filter(item => item.contabilizar);
+            const obrigatorios = FORMULARIOS_EXTERNOS.filter(item => item.contabilizar);
             const feitosObrigatorios = obrigatorios.filter(item => concluidos.includes(item.id)).length;
-            const porcentagem = (feitosObrigatorios / obrigatorios.length) * 100;
+            const porcentagem = obrigatorios.length ? (feitosObrigatorios / obrigatorios.length) * 100 : 0;
             document.getElementById('progress-bar').style.width = `${porcentagem}%`;
         }
 

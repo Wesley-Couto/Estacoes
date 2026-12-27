@@ -48,10 +48,6 @@ html, body {
     padding: 20px 16px 96px;
 }
 
-/* ==========================================================================
-   CABEÇALHO E SINCRONIZAÇÃO
-   ========================================================================== */
-
 header {
     background: var(--card-bg);
     border: 1px solid var(--border);
@@ -159,10 +155,6 @@ header .progress-bar-container {
     transition: width 0.3s ease;
 }
 
-/* ==========================================================================
-   SELETOR DE ESTAÇÃO E TURNO
-   ========================================================================== */
-
 .shift-selector-card {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
@@ -210,10 +202,6 @@ header .progress-bar-container {
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
 }
 
-/* ==========================================================================
-   BANNER DE CONCLUSÃO
-   ========================================================================== */
-
 .celebration-banner {
     display: none;
     background: var(--success-bg);
@@ -231,10 +219,6 @@ header .progress-bar-container {
 .celebration-banner.visible {
     display: block;
 }
-
-/* ==========================================================================
-   BOTÕES DE NAVEGAÇÃO DO PAINEL
-   ========================================================================== */
 
 .menu-buttons {
     display: flex;
@@ -393,10 +377,6 @@ header .progress-bar-container {
     background: var(--success-bg);
 }
 
-/* ==========================================================================
-   LISTA DE FORMULÁRIOS E ROTINAS INTERNAS
-   ========================================================================== */
-
 .task-list,
 .access-list {
     display: flex;
@@ -501,10 +481,6 @@ header .progress-bar-container {
     color: #ffffff;
 }
 
-/* ==========================================================================
-   CURSOS E TREINAMENTOS
-   ========================================================================== */
-
 .access-card {
     display: flex;
     align-items: center;
@@ -553,10 +529,6 @@ header .progress-bar-container {
     white-space: nowrap;
 }
 
-/* ==========================================================================
-   RODAPÉ DE AÇÕES DO PAINEL
-   ========================================================================== */
-
 .panel-footer-actions {
     display: flex;
     justify-content: center;
@@ -580,164 +552,6 @@ header .progress-bar-container {
     background: var(--danger-bg);
     border-color: #fca5a5;
 }
-
-/* ==========================================================================
-   CARTÕES, FORMULÁRIOS E CAMPOS
-   ========================================================================== */
-
-.report-form-card,
-.history-section,
-.form-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 18px;
-    margin-bottom: 18px;
-    box-shadow: var(--shadow-sm);
-}
-
-.section-title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--text-main);
-    margin-bottom: 14px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-bottom: 14px;
-}
-
-.form-group label {
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-}
-
-.required-mark {
-    color: #dc2626;
-}
-
-.form-group input[type="text"],
-.form-group input[type="number"],
-.form-group input[type="date"],
-.form-group textarea,
-.filter-bar-enhanced input[type="text"],
-.filter-bar-enhanced select {
-    width: 100%;
-    padding: 11px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background-color: #f8fafc;
-    color: var(--text-main);
-    font-size: 0.92rem;
-    font-family: inherit;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
-}
-
-.form-group input:focus,
-.form-group textarea:focus,
-.filter-bar-enhanced input:focus,
-.filter-bar-enhanced select:focus {
-    background-color: #ffffff;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
-}
-
-.form-group textarea {
-    resize: vertical;
-    min-height: 96px;
-}
-
-.input-error {
-    border-color: #dc2626 !important;
-    background-color: #fef2f2 !important;
-    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
-}
-
-/* ==========================================================================
-   BOTÕES E AÇÕES
-   ========================================================================== */
-
-.form-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 6px;
-}
-
-.submit-report-btn,
-.primary-btn {
-    flex: 1 1 180px;
-    background: linear-gradient(135deg, #f59e0b, #d97706);
-    color: #ffffff;
-    border: none;
-    border-radius: 10px;
-    padding: 12px 16px;
-    font-size: 0.92rem;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(217, 119, 6, 0.25);
-    transition: transform 0.12s ease, filter 0.15s ease;
-}
-
-.submit-report-btn:hover,
-.primary-btn:hover {
-    filter: brightness(1.04);
-}
-
-.submit-report-btn:active,
-.primary-btn:active {
-    transform: scale(0.99);
-}
-
-.submit-report-btn:disabled,
-.primary-btn:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-}
-
-.copy-report-btn,
-.secondary-btn,
-.refresh-btn {
-    background: #ffffff;
-    color: var(--text-main);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 11px 14px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.copy-report-btn:hover,
-.secondary-btn:hover,
-.refresh-btn:hover {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-}
-
-.copy-report-btn.copied {
-    background: var(--success-bg);
-    color: var(--success);
-    border-color: #86efac;
-}
-
-.refresh-btn {
-    padding: 6px 12px;
-    font-size: 0.8rem;
-    border-radius: 8px;
-}
-
-/* ==========================================================================
-   CONFIRMAÇÃO INLINE ("SIM" / "NÃO") — CHECKLIST E TAREFAS
-   ========================================================================== */
 
 .confirm-box {
     display: flex;
@@ -799,167 +613,6 @@ header .progress-bar-container {
     background: #cbd5e1;
 }
 
-/* ==========================================================================
-   FEEDBACK DE STATUS E HISTÓRICO
-   ========================================================================== */
-
-.status-feedback {
-    display: none;
-    margin-top: 12px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 0.84rem;
-    font-weight: 600;
-}
-
-.status-feedback.visible {
-    display: block;
-}
-
-.status-feedback.success {
-    background: var(--success-bg);
-    color: var(--success);
-    border: 1px solid #bbf7d0;
-}
-
-.status-feedback.error {
-    background: var(--danger-bg);
-    color: var(--danger);
-    border: 1px solid #fecaca;
-}
-
-.status-feedback.info {
-    background: var(--info-bg);
-    color: var(--info-text);
-    border: 1px solid #bfdbfe;
-}
-
-.history-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 12px;
-}
-
-.history-header .section-title {
-    margin-bottom: 0;
-}
-
-.filter-bar-enhanced {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 16px;
-}
-
-.filter-row-top {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-
-.date-input-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 100%;
-}
-
-.clear-filter-btn {
-    position: absolute;
-    right: 8px;
-    width: 24px;
-    height: 24px;
-    border-radius: 999px;
-    border: none;
-    background: #e2e8f0;
-    color: #475569;
-    font-size: 0.76rem;
-    font-weight: 700;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-}
-
-.clear-filter-btn:hover {
-    background: #cbd5e1;
-    color: #0f172a;
-}
-
-.report-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.report-item-card {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 14px;
-}
-
-.report-item-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 6px;
-}
-
-.report-station-tag {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--accent-dark);
-    background: var(--accent-soft);
-    padding: 3px 8px;
-    border-radius: 6px;
-}
-
-.report-date {
-    font-size: 0.76rem;
-    color: var(--text-muted);
-    font-weight: 600;
-}
-
-.report-author {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: #334155;
-    margin-bottom: 6px;
-    word-break: break-word;
-}
-
-.report-body {
-    font-size: 0.9rem;
-    color: var(--text-main);
-    line-height: 1.5;
-    word-break: break-word;
-}
-
-.loading-box,
-.empty-box {
-    text-align: center;
-    padding: 20px 14px;
-    border-radius: var(--radius-md);
-    background: #f8fafc;
-    border: 1px dashed #cbd5e1;
-    color: var(--text-muted);
-    font-size: 0.88rem;
-}
-
-.empty-box.error {
-    background: var(--danger-bg);
-    border-color: #fecaca;
-    color: var(--danger);
-}
-
-/* ==========================================================================
-   NAVEGAÇÃO INFERIOR
-   ========================================================================== */
-
 .bottom-nav {
     position: fixed;
     left: 0;
@@ -975,15 +628,9 @@ header .progress-bar-container {
 }
 
 @keyframes arcoIrisBotao {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 .back-btn {
@@ -1007,18 +654,7 @@ header .progress-bar-container {
 
 .back-btn:hover {
     background-color: transparent;
-    background-image: linear-gradient(
-        90deg,
-        #ff3b30,
-        #ff9500,
-        #ffcc00,
-        #34c759,
-        #00c7be,
-        #007aff,
-        #af52de,
-        #ff2d55,
-        #ff3b30
-    );
+    background-image: linear-gradient(90deg, #ff3b30, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #af52de, #ff2d55, #ff3b30);
     background-size: 300% 300%;
     animation: arcoIrisBotao 3.2s linear infinite;
     color: #ffffff;
@@ -1029,20 +665,7 @@ header .progress-bar-container {
 }
 
 @media (max-width: 520px) {
-    .shift-selector-card {
-        grid-template-columns: 1fr;
-    }
-
-    .filter-row-top {
-        grid-template-columns: 1fr;
-    }
-
-    .task-card {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .check-action-area {
-        justify-content: flex-end;
-    }
+    .shift-selector-card { grid-template-columns: 1fr; }
+    .task-card { flex-direction: column; align-items: stretch; }
+    .check-action-area { justify-content: flex-end; }
 }
